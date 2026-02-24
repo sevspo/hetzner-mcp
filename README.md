@@ -43,6 +43,73 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS)
 }
 ```
 
+### Docker Deployment
+
+For containerized deployment (recommended for MCP Gateway integration):
+
+#### Prerequisites
+- Docker Desktop or Docker Engine (20.10+)
+- Docker Compose (v2.0+)
+- Hetzner Cloud API Token
+
+#### Quick Start
+
+1. **Configure Environment**
+
+   Create a `.env` file from the example:
+   ```bash
+   cp .env.example .env
+   ```
+
+   Edit `.env` and add your Hetzner API token:
+   ```env
+   HETZNER_API_TOKEN=your_actual_token_here
+   TRANSPORT_MODE=stdio
+   ```
+
+2. **Build and Run**
+
+   Using the Makefile (recommended):
+   ```bash
+   make build    # Build the Docker image
+   make up       # Start the container
+   make logs     # View logs
+   make down     # Stop the container
+   ```
+
+   Or using Docker Compose directly:
+   ```bash
+   docker compose up -d
+   docker compose logs -f
+   docker compose down
+   ```
+
+3. **Available Make Commands**
+   ```bash
+   make build     - Build the Docker image
+   make up        - Start the container
+   make down      - Stop and remove the container
+   make restart   - Restart the container
+   make logs      - View container logs
+   make shell     - Open shell in container
+   make test      - Run tests in container
+   make clean     - Remove container and image
+   make rebuild   - Clean rebuild (no cache)
+   make health    - Check container health
+   ```
+
+#### Transport Modes
+
+- **stdio mode** (default): For Claude Desktop and MCP Gateway integration
+- **SSE mode**: For HTTP-based clients (set `TRANSPORT_MODE=sse` and configure `MCP_PORT`)
+
+#### Image Details
+- Base: `oven/bun:1-alpine`
+- Size: ~146MB
+- Multi-stage optimized build
+- Runs as non-root user
+- Production-ready with health checks
+
 ## Usage
 
 ### Running the Server

@@ -1,0 +1,114 @@
+version: 3
+name: hetzner-mcp
+displayName: Hetzner Cloud MCP Server
+registry:
+  hetzner-mcp:
+    description: MCP server for comprehensive Hetzner Cloud API integration. Manage servers, volumes, networks, firewalls, SSH keys, floating IPs, and images with full API coverage.
+    title: Hetzner Cloud
+    type: server
+    dateAdded: "2026-02-19T00:00:00Z"
+    image: hetzner-mcp:latest
+    ref: ""
+    readme: https://github.com/valerius21/hetzner-mcp/blob/master/README.md
+    toolsUrl: ""
+    source: https://github.com/valerius21/hetzner-mcp
+    upstream: https://github.com/valerius21/hetzner-mcp
+    icon: https://avatars.githubusercontent.com/u/valerius21
+    tools:
+      # Server Management Tools (13)
+      - name: server_list
+      - name: server_get
+      - name: server_create
+      - name: server_delete
+      - name: server_power_on
+      - name: server_power_off
+      - name: server_shutdown
+      - name: server_reboot
+      - name: server_reset
+      - name: server_rebuild
+      - name: server_change_type
+      - name: server_enable_rescue
+      - name: server_disable_rescue
+      # Volume Management Tools (7)
+      - name: volume_list
+      - name: volume_get
+      - name: volume_create
+      - name: volume_delete
+      - name: volume_attach
+      - name: volume_detach
+      - name: volume_resize
+      # Network Management Tools (8)
+      - name: network_list
+      - name: network_get
+      - name: network_create
+      - name: network_delete
+      - name: network_add_subnet
+      - name: network_delete_subnet
+      - name: network_add_route
+      - name: network_delete_route
+      # Firewall Management Tools (7)
+      - name: firewall_list
+      - name: firewall_get
+      - name: firewall_create
+      - name: firewall_delete
+      - name: firewall_set_rules
+      - name: firewall_apply_to_resources
+      - name: firewall_remove_from_resources
+      # SSH Key Management Tools (5)
+      - name: ssh_key_list
+      - name: ssh_key_get
+      - name: ssh_key_create
+      - name: ssh_key_delete
+      - name: ssh_key_update
+      # Floating IP Management Tools (7)
+      - name: floating_ip_list
+      - name: floating_ip_get
+      - name: floating_ip_create
+      - name: floating_ip_delete
+      - name: floating_ip_assign
+      - name: floating_ip_unassign
+      - name: floating_ip_update
+      # Image Management Tools (4)
+      - name: image_list
+      - name: image_get
+      - name: image_update
+      - name: image_delete
+      # Action Tracking Tools (2)
+      - name: action_get
+      - name: action_list
+    secrets:
+      - name: hetzner.api_token
+        env: HETZNER_API_TOKEN
+        example: your_hetzner_api_token_here
+        description: Get your Hetzner Cloud API token from https://console.hetzner.cloud/
+    env:
+      - name: TRANSPORT_MODE
+        value: stdio
+      - name: NODE_ENV
+        value: production
+    prompts: 0
+    resources:
+      - name: server-types
+        uri: hetzner://server-types
+        description: List of all available server types with specs and pricing
+      - name: locations
+        uri: hetzner://locations
+        description: List of all Hetzner Cloud datacenter locations
+      - name: datacenters
+        uri: hetzner://datacenters
+        description: List of all Hetzner Cloud datacenters with supported server types
+      - name: pricing
+        uri: hetzner://pricing
+        description: Current Hetzner Cloud pricing information
+    metadata:
+      pulls: 0
+      stars: 0
+      category: cloud-infrastructure
+      tags:
+        - hetzner-mcp
+        - cloud-infrastructure
+        - server-management
+        - devops
+        - infrastructure-as-code
+      license: MIT License
+      owner: valerius21
