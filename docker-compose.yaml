@@ -1,4 +1,5 @@
 version: "3.8"
+# This componse file is only for testing and development. For production, build and run the Docker image directly or use the provided server definition YAML with your MCP gateway.
 
 services:
   hetzner-mcp:

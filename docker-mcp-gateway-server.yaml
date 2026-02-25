@@ -76,6 +76,7 @@ registry:
       # Action Tracking Tools (2)
       - name: action_get
       - name: action_list
+    # remove if you want to use the Docker MCP gateway headless, without Docker Desktop
     secrets:
       - name: hetzner.api_token
         env: HETZNER_API_TOKEN
@@ -86,6 +87,9 @@ registry:
         value: stdio
       - name: NODE_ENV
         value: production
+        # only use if using the Docker MCP gateway headless, without Docker Desktop
+      # - name: HETZNER_API_TOKEN
+      #  value: your_hetzner_api_token_here #interpolation does not work here
     prompts: 0
     resources:
       - name: server-types
